@@ -1,0 +1,12 @@
+#First one, use Findallmarker 
+load("D:/Projects/Xenium/Xenium_Keloid_20250816__184305__S-25-0944/Asian_White_analysis/Asian_White.rdata")
+Asian_White
+Asian_White.makrer <- FindAllMarkers(Asian_White, only.pos = TRUE)
+library(dplyr)
+Asian_White.makrer %>%
+    group_by(cluster) %>%
+    dplyr::filter(avg_log2FC > 1) %>%
+    slice_head(n = 10) %>%
+    ungroup() -> top10
+DoHeatmap(Asian_White, features = top10$gene) + NoLegend()
+# Recognize the cell marker for each group and annotate the cell cluster
